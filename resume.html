@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071018">
+  <title>Resume | Sagar Chauhan</title>
+  <style>
+    :root { color-scheme: dark; --bg: #071018; --panel: #0c1822; --line: #233641; --text: #eaf3f6; --muted: #9aadb7; --cyan: #54e6d1; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.58 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .toolbar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 12px max(20px, calc((100% - 900px) / 2)); border-bottom: 1px solid var(--line); background: rgba(7, 16, 24, .94); }
+    .toolbar a, .toolbar button { color: var(--text); border: 1px solid var(--line); border-radius: 7px; background: var(--panel); padding: 9px 13px; font: inherit; text-decoration: none; cursor: pointer; }
+    .toolbar button { color: #06120f; border-color: var(--cyan); background: var(--cyan); font-weight: 700; }
+    main { width: min(900px, calc(100% - 32px)); margin: 28px auto; padding: clamp(22px, 5vw, 52px); border: 1px solid var(--line); border-radius: 12px; background: #0b1720; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.06; letter-spacing: -.05em; }
+    .headline { margin: 6px 0 15px; color: var(--cyan); font-size: 1rem; }
+    .contact { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .9rem; }
+    .contact a { color: inherit; }
+    section { margin-top: 27px; }
+    h2 { margin: 0 0 12px; padding-bottom: 7px; border-bottom: 1px solid var(--line); color: var(--cyan); font-size: 1rem; letter-spacing: .07em; text-transform: uppercase; }
+    p { margin: 0; }
+    .job { margin: 16px 0 19px; }
+    .job-head { display: flex; justify-content: space-between; gap: 16px; }
+    .job h3 { margin: 0; font-size: 1rem; }
+    .date { flex: 0 0 auto; color: var(--cyan); font-size: .8rem; }
+    .role { margin: 3px 0 8px; color: var(--muted); font-size: .88rem; }
+    ul { margin: 7px 0 0; padding-left: 19px; color: #c4d2d8; }
+    li { margin: 4px 0; }
+    .skills { color: #c4d2d8; }
+    .footnote { margin-top: 15px; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 560px) { .job-head { flex-direction: column; gap: 1px; } .toolbar { padding-inline: 16px; } }
+    @media print {
+      :root { color-scheme: light; }
+      body { color: #111; background: #fff; font-size: 10pt; }
+      .toolbar { display: none; }
+      main { width: auto; margin: 0; padding: 0; border: 0; border-radius: 0; background: #fff; }
+      h2 { color: #174e67; border-color: #9aadb7; }
+      .headline, .date { color: #174e67; }
+      .contact, .role, ul, .skills, .footnote { color: #222; }
+      section { margin-top: 18px; }
+      .job { margin: 12px 0; break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+      @page { size: A4; margin: 16mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html">← Portfolio</a>
+    <a href="Sagar-Chauhan-CV.pdf" download>Download PDF</a>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <main>
+    <header>
+      <h1>Sagar Chauhan</h1>
+      <p class="headline">Automation (PLC) · Machine Integration · Robotics · Testing</p>
+      <div class="contact">
+        <a href="tel:+918958347172">+91 89583 47172</a>
+        <a href="mailto:Sagarchouhan7878@gmail.com">Sagarchouhan7878@gmail.com</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>Automation professional with 6+ years of hands-on experience in PLC programming, robotics, in-house machine development, SPM automation, breakdown analysis, troubleshooting and vision systems. Experienced in supporting automotive testing and validation equipment, machine commissioning, test instrumentation, and NABL-related documentation and audit activities. Currently developing capability in IoT / Industry 4.0 and MES implementation.</p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <p class="skills">Mitsubishi, Keyence and Omron PLCs · Mitsubishi and Keyence HMI · SPM development and commissioning · IAI, JANOME and SMC robot installation · Servo and stepper motor programming · Machine integration · MES / Industry 4.0 · Barcode scanner setup and bypass prevention · Serial communication with intelligent devices · Analog instrumentation (LVDT, load cell, CT/PT) · Data logging and PID control · Poka-yoke · Root-cause and why-why analysis · Electrical, hydraulic and pneumatic maintenance · NABL documentation and audit support</p>
+    </section>
+
+    <section>
+      <h2>Testing & Instrumentation</h2>
+      <p class="skills">Experience supporting in-house testing and validation equipment. Instrumentation exposure includes data loggers, strain-gauge data loggers, Spider Box / data-acquisition systems, vibration testing equipment, LVDT and load-cell applications, and real-time data logging.</p>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+      <article class="job">
+        <div class="job-head"><h3>Tata Toyo Radiator (Tata AutoComp) · Chakan, Pune</h3><span class="date">Dec 2025 – Present</span></div>
+        <p class="role">Assistant Manager – Automation</p>
+        <ul>
+          <li>Contribute to in-house testing and validation equipment and SPM development for automotive cooling components.</li>
+          <li>Program Mitsubishi, Omron and Keyence PLCs; support new machine development and commissioning.</li>
+          <li>Install and control IAI and JANOME robots; implement Kaizen changes in PLC and HMI programs.</li>
+          <li>Develop Pro-face and Mitsubishi GT-series HMI screens; check voltage and current using CT/PT analog outputs.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="job-head"><h3>Mikuni India Pvt. Ltd. · Neemrana, Rajasthan</h3><span class="date">May 2024 – Nov 2025</span></div>
+        <p class="role">Senior Engineer – PLC Programming, Process Engineering & Maintenance</p>
+        <ul>
+          <li>Supported in-house SPM development, laser-marking systems and industrial automation projects.</li>
+          <li>Worked on Mitsubishi and Keyence PLC programming in a manufacturing environment.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="job-head"><h3>Aisin Automotive Haryana India Pvt. Ltd. · Rohtak, Haryana</h3><span class="date">Nov 2022 – May 2024</span></div>
+        <p class="role">Operation Engineer – Process Engineering & Maintenance</p>
+        <ul>
+          <li>Supported production-machine maintenance, PLC troubleshooting and automation.</li>
+          <li>Handled electrical panel wiring, sensor integration, breakdown-reduction and continuous-improvement activities.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="job-head"><h3>Tokai Imperial Rubber Industries Pvt. Ltd. · Neemrana, Rajasthan</h3><span class="date">Sep 2020 – Nov 2022</span></div>
+        <p class="role">Electrical Supervisor – Maintenance</p>
+        <ul>
+          <li>Performed electrical panel wiring, PLC-based circuit maintenance and SPM improvement.</li>
+          <li>Supported machine troubleshooting, sensor integration and breakdown-reduction activities.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Education & Languages</h2>
+      <p><strong>Diploma in Electrical Engineering</strong> · HSBTE · 2020 · 65%</p>
+      <p><strong>Class 10</strong> · UP Board · 2017 · 72%</p>
+      <p><strong>Japanese:</strong> JLPT N5 and N4 certified; preparing for N3 · <strong>Languages:</strong> Hindi, English, Japanese</p>
+    </section>
+    <p class="footnote">IoT / Industry 4.0 is an active development area. NABL experience is described as documentation and audit support, not personal accreditation.</p>
+  </main>
+</body>
+</html>

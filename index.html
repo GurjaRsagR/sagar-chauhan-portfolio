@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071018">
+  <meta name="description" content="Sagar Chauhan — PLC automation, machine integration, robotics, testing instrumentation and Industry 4.0.">
+  <title>Sagar Chauhan | Automation & Machine Integration</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071018;
+      --panel: #0c1822;
+      --panel-raised: #10212d;
+      --line: rgba(165, 201, 218, .14);
+      --text: #eaf3f6;
+      --muted: #91a5b1;
+      --cyan: #54e6d1;
+      --blue: #75b9ff;
+      --amber: #ffcb75;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 7%, rgba(35, 122, 145, .16), transparent 34rem),
+        radial-gradient(ellipse at 0% 40%, rgba(31, 84, 121, .12), transparent 36rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font: 600 .72rem/1.4 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    .muted { color: var(--muted); }
+    .section { padding: 104px 0; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 700px; margin-bottom: 42px; }
+    .section-heading h2 {
+      margin: 14px 0 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .section-heading p { max-width: 620px; margin: 0; color: var(--muted); }
+
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 16, 24, .86);
+      backdrop-filter: blur(18px);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -.03em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--bg);
+      background: var(--cyan);
+      border-radius: 9px;
+      font: 800 .85rem var(--mono);
+      box-shadow: 0 0 25px rgba(84, 230, 209, .2);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .86rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .nav-cta {
+      padding: 9px 14px;
+      border: 1px solid rgba(84, 230, 209, .38);
+      border-radius: 8px;
+      color: var(--cyan) !important;
+    }
+    .menu-toggle {
+      display: none;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: var(--panel);
+    }
+
+    .hero { position: relative; overflow: hidden; padding: 90px 0 82px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(330px, .9fr);
+      align-items: center;
+      gap: 64px;
+    }
+    .hero h1 {
+      max-width: 720px;
+      margin: 19px 0;
+      font-size: clamp(3.2rem, 7vw, 6.35rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+    .hero h1 span { color: var(--cyan); }
+    .hero-copy { max-width: 610px; margin: 0; color: #a7bac4; font-size: 1.08rem; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .tag {
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #b6c8d0;
+      background: rgba(12, 24, 34, .68);
+      font: .69rem var(--mono);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 17px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #06120f; background: var(--cyan); }
+    .button-secondary { border-color: var(--line); color: var(--text); background: rgba(12, 24, 34, .72); }
+    .button-secondary:hover { border-color: rgba(84, 230, 209, .45); }
+
+    .machine-card {
+      position: relative;
+      min-height: 400px;
+      overflow: hidden;
+      border: 1px solid rgba(116, 188, 208, .22);
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(7, 16, 24, .12), rgba(7, 16, 24, .34)),
+        repeating-linear-gradient(0deg, transparent 0 39px, rgba(147, 205, 218, .07) 40px),
+        repeating-linear-gradient(90deg, transparent 0 39px, rgba(147, 205, 218, .07) 40px),
+        #0b1b26;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28), inset 0 0 50px rgba(84, 230, 209, .035);
+    }
+    .machine-card::before, .machine-card::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(84, 230, 209, .2);
+      border-radius: 50%;
+      inset: 14% 12%;
+      transform: rotate(-24deg) scaleY(.4);
+    }
+    .machine-card::after { inset: 22% 12%; transform: rotate(24deg) scaleY(.4); border-color: rgba(117, 185, 255, .18); }
+    .machine-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .machine-status {
+      position: absolute;
+      top: 19px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #b7c8ce;
+      font: .65rem var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    .machine-readout {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+    .machine-readout strong { display: block; font-size: 1rem; }
+    .machine-readout small { display: block; color: var(--muted); font: .64rem var(--mono); }
+    .readout-value { color: var(--cyan); font: 1.3rem var(--mono); }
+    .orbit-node {
+      position: absolute;
+      z-index: 2;
+      width: 9px;
+      height: 9px;
+      border: 2px solid #071018;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+    .node-one { top: 30%; left: 21%; }
+    .node-two { top: 48%; right: 19%; background: var(--amber); box-shadow: 0 0 18px var(--amber); }
+    .node-three { right: 29%; bottom: 31%; background: var(--blue); box-shadow: 0 0 18px var(--blue); }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 24, 34, .4);
+    }
+    .fact { padding: 22px 24px; border-right: 1px solid var(--line); }
+    .fact:last-child { border-right: 0; }
+    .fact strong { display: block; color: var(--cyan); font: 700 1.05rem var(--mono); }
+    .fact span { color: var(--muted); font-size: .76rem; }
+
+    .capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .capability {
+      min-height: 220px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(150deg, rgba(16, 33, 45, .92), rgba(10, 21, 30, .7));
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .capability:hover { transform: translateY(-4px); border-color: rgba(84, 230, 209, .36); }
+    .capability-number { color: var(--cyan); font: .7rem var(--mono); }
+    .capability h3 { margin: 22px 0 8px; font-size: 1.05rem; letter-spacing: -.02em; }
+    .capability p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .capability-note { margin-top: 25px; padding-left: 14px; border-left: 2px solid var(--amber); color: #b9c9cf; font-size: .82rem; }
+
+    .instrument-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px; align-items: start; }
+    .instrument-layout h3 { margin: 0 0 12px; font-size: 1.38rem; }
+    .instrument-layout p { color: var(--muted); }
+    .instrument-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .instrument {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: rgba(12, 24, 34, .72);
+      font-size: .86rem;
+    }
+    .instrument-icon { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; border-radius: 8px; color: var(--cyan); background: rgba(84, 230, 209, .1); font: .7rem var(--mono); }
+
+    .experience-list { position: relative; display: grid; gap: 0; }
+    .experience-list::before { position: absolute; top: 7px; bottom: 20px; left: 8px; width: 1px; content: ""; background: linear-gradient(var(--cyan), rgba(84, 230, 209, .05)); }
+    .experience { position: relative; display: grid; grid-template-columns: 190px 1fr; gap: 35px; padding: 0 0 38px 34px; }
+    .experience::before { position: absolute; top: 7px; left: 2px; width: 11px; height: 11px; border: 2px solid var(--bg); border-radius: 50%; content: ""; background: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 14px rgba(84, 230, 209, .4); }
+    .experience-date { padding-top: 1px; color: var(--cyan); font: .72rem var(--mono); }
+    .experience h3 { margin: 0; font-size: 1.13rem; }
+    .experience .role { margin: 4px 0 10px; color: #d3e2e7; font-size: .88rem; }
+    .experience p { max-width: 690px; margin: 0; color: var(--muted); font-size: .86rem; }
+    .experience .location { color: #738a96; }
+
+    .credentials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .credential {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(12, 24, 34, .68);
+    }
+    .credential h3 { margin: 0 0 8px; font-size: 1rem; }
+    .credential p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .credential-label { display: block; margin-bottom: 12px; color: var(--cyan); font: .65rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 42px;
+      border: 1px solid rgba(84, 230, 209, .26);
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 100% 0%, rgba(84, 230, 209, .12), transparent 45%), var(--panel);
+    }
+    .contact-panel h2 { margin: 12px 0; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -.05em; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    footer { padding: 27px 0; border-top: 1px solid var(--line); color: #718692; font-size: .77rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .machine-card { min-height: 350px; }
+      .quick-facts { grid-template-columns: repeat(2, 1fr); }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .capability-grid { grid-template-columns: repeat(2, 1fr); }
+      .instrument-layout { grid-template-columns: 1fr; gap: 20px; }
+      .experience { grid-template-columns: 145px 1fr; gap: 20px; }
+      .contact-panel { align-items: start; flex-direction: column; padding: 30px; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 34px, 1160px); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 63px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 17px 17px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(7, 16, 24, .98);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 12px 7px; }
+      .nav-cta { text-align: center; }
+      .hero { padding: 62px 0 56px; }
+      .hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
+      .hero-copy { font-size: .98rem; }
+      .machine-card { min-height: 300px; }
+      .section { padding: 74px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .capability-grid { grid-template-columns: 1fr; }
+      .capability { min-height: 0; }
+      .capability h3 { margin-top: 14px; }
+      .instrument-list { grid-template-columns: 1fr; }
+      .experience { grid-template-columns: 1fr; gap: 7px; padding-bottom: 31px; }
+      .credentials-grid { grid-template-columns: 1fr; }
+      .contact-panel { padding: 26px 21px; }
+      .contact-actions, .contact-actions .button { width: 100%; }
+      .footer-inner { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Sagar Chauhan home">
+        <span class="brand-mark">SC</span>
+        <span>SAGAR CHAUHAN</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#expertise">Expertise</a>
+        <a href="#instrumentation">Instrumentation</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid shell">
+        <div class="reveal">
+          <span class="eyebrow">Automation · Integration · Testing</span>
+          <h1>Making machines work <span>smarter.</span></h1>
+          <p class="hero-copy">I’m Sagar Chauhan, an automation professional focused on PLCs, in-house machine development, robotics and reliable test systems for automotive manufacturing.</p>
+          <div class="hero-tags" aria-label="Specialties">
+            <span class="tag">MITSUBISHI · KEYENCE · OMRON</span>
+            <span class="tag">MACHINE INTEGRATION</span>
+            <span class="tag">IIoT / INDUSTRY 4.0</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="Sagar-Chauhan-CV.pdf" download>Download CV (PDF) <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="machine-card reveal" role="img" aria-label="Abstract industrial machine integration and connected sensor visualization">
+          <div class="machine-status"><span class="status-dot"></span> ENGINEERING SYSTEMS · CONNECTED</div>
+          <span class="orbit-node node-one"></span>
+          <span class="orbit-node node-two"></span>
+          <span class="orbit-node node-three"></span>
+          <svg class="machine-art" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="frame" x1="120" y1="65" x2="395" y2="340" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6FE9D6" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#70ACFF" stop-opacity=".28"/>
+              </linearGradient>
+              <radialGradient id="core" cx="0" cy="0" r="1" gradientTransform="matrix(0 100 -100 0 260 210)" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#54E6D1" stop-opacity=".23"/>
+                <stop offset="1" stop-color="#54E6D1" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="260" cy="210" r="115" fill="url(#core)"/>
+            <path d="M151 102H356L389 135V286L357 318H151L119 286V135L151 102Z" stroke="url(#frame)" stroke-width="2"/>
+            <path d="M151 102V318M356 102V318M119 135H389M119 286H389" stroke="#7BC8D6" stroke-opacity=".35"/>
+            <path d="M170 125H338V294H170V125Z" stroke="#B2D7DE" stroke-opacity=".52"/>
+            <path d="M201 154H307V264H201V154Z" stroke="#54E6D1" stroke-opacity=".8" stroke-width="2"/>
+            <path d="M218 210C218 186.804 236.804 168 260 168C283.196 168 302 186.804 302 210C302 233.196 283.196 252 260 252C236.804 252 218 233.196 218 210Z" stroke="#73B8FF" stroke-opacity=".86" stroke-width="2"/>
+            <path d="M260 177V243M227 210H293M237 187L283 233M283 187L237 233" stroke="#86B8C2" stroke-opacity=".55"/>
+            <path d="M202 209H169M307 209H340M255 154V126M255 264V294" stroke="#54E6D1" stroke-width="2" stroke-linecap="round"/>
+            <path d="M97 176H147M373 246H428M206 339V309M319 110V79" stroke="#6FE9D6" stroke-opacity=".58" stroke-dasharray="4 6"/>
+            <circle cx="97" cy="176" r="3" fill="#54E6D1"/>
+            <circle cx="428" cy="246" r="3" fill="#FFCB75"/>
+            <circle cx="206" cy="339" r="3" fill="#75B9FF"/>
+            <circle cx="319" cy="79" r="3" fill="#54E6D1"/>
+            <path d="M136 350H383" stroke="#7BC8D6" stroke-opacity=".25"/>
+            <path d="M165 357H211M222 357H253M266 357H302" stroke="#54E6D1" stroke-opacity=".38" stroke-width="2"/>
+            <text x="260" y="382" fill="#9CB8C2" font-family="monospace" font-size="10" letter-spacing="2" text-anchor="middle">CONTROL · MEASURE · IMPROVE</text>
+          </svg>
+          <div class="machine-readout">
+            <div><strong>From machine floor to connected systems</strong><small>BUILD · INTEGRATE · VALIDATE</small></div>
+            <span class="readout-value">01 / 04</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-facts shell" aria-label="Profile highlights">
+      <div class="fact"><strong>6+ YEARS</strong><span>Automation & maintenance</span></div>
+      <div class="fact"><strong>PLC → ROBOT</strong><span>Controls to machine integration</span></div>
+      <div class="fact"><strong>IIoT / 4.0</strong><span>Currently developing capability</span></div>
+      <div class="fact"><strong>NABL SUPPORT</strong><span>Documentation & audit activities</span></div>
+    </div>
+
+    <section class="section" id="expertise">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">What I work on</span>
+          <h2>Practical engineering.<br>Connected thinking.</h2>
+          <p>Hands-on experience across machine controls, automation projects, production support and test-system development.</p>
+        </div>
+        <div class="capability-grid">
+          <article class="capability reveal">
+            <span class="capability-number">01 / CONTROLS</span>
+            <h3>PLC, HMI & machine integration</h3>
+            <p>Mitsubishi, Keyence and Omron PLC programming; HMI development, electrical integration, commissioning and troubleshooting.</p>
+          </article>
+          <article class="capability reveal">
+            <span class="capability-number">02 / MACHINE BUILD</span>
+            <h3>In-house SPM development</h3>
+            <p>Developing and improving special-purpose machines, with electrical, hydraulic and pneumatic systems brought together for production.</p>
+          </article>
+          <article class="capability reveal">
+            <span class="capability-number">03 / ROBOTICS</span>
+            <h3>Robot installation & control</h3>
+            <p>Installation and integration experience with IAI, JANOME and SMC robots in manufacturing applications.</p>
+          </article>
+          <article class="capability reveal">
+            <span class="capability-number">04 / CONNECTIVITY</span>
+            <h3>IIoT & Industry 4.0</h3>
+            <p>Currently working on IoT-enabled manufacturing and MES implementation to support better data visibility and real-time monitoring.</p>
+          </article>
+          <article class="capability reveal">
+            <span class="capability-number">05 / VALIDATION</span>
+            <h3>Testing & instrumentation</h3>
+            <p>Supporting in-house testing and validation equipment for automotive components, with measurement and data-acquisition instrumentation.</p>
+          </article>
+          <article class="capability reveal">
+            <span class="capability-number">06 / QUALITY SYSTEMS</span>
+            <h3>NABL documentation & audits</h3>
+            <p>Supporting NABL-related documentation preparation, records and audit activities for laboratory and testing processes.</p>
+          </article>
+        </div>
+        <p class="capability-note reveal">IoT / Industry 4.0 is an active area of development; NABL is described here as documentation and audit support, not as personal accreditation.</p>
+      </div>
+    </section>
+
+    <section class="section" id="instrumentation">
+      <div class="shell instrument-layout">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Test & measurement</span>
+          <h2>Instrumentation<br>that makes data useful.</h2>
+          <p>Exposure to measurement and data-acquisition equipment used to build and support automotive testing setups.</p>
+        </div>
+        <div class="instrument-list reveal">
+          <div class="instrument"><span class="instrument-icon">DAQ</span><span>Data loggers</span></div>
+          <div class="instrument"><span class="instrument-icon">SG</span><span>Strain-gauge data loggers</span></div>
+          <div class="instrument"><span class="instrument-icon">BOX</span><span>Spider Box / DAQ systems</span></div>
+          <div class="instrument"><span class="instrument-icon">VIB</span><span>Vibration testing equipment</span></div>
+          <div class="instrument"><span class="instrument-icon">AI</span><span>Analog devices: LVDT & load cells</span></div>
+          <div class="instrument"><span class="instrument-icon">PID</span><span>PID control & real-time data logging</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Career journey</span>
+          <h2>Built on the factory floor.</h2>
+          <p>Progressive experience across automotive components, process engineering, production maintenance and automation.</p>
+        </div>
+        <div class="experience-list">
+          <article class="experience reveal">
+            <div class="experience-date">DEC 2025 — PRESENT</div>
+            <div>
+              <h3>Tata Toyo Radiator (Tata AutoComp)</h3>
+              <p class="role">Assistant Manager · Automation <span class="location">· Chakan, Pune</span></p>
+              <p>In-house testing and validation equipment and SPM development for automotive cooling components. PLC programming, machine commissioning, robot installation, HMI improvements and electrical measurement using CT/PT analog outputs.</p>
+            </div>
+          </article>
+          <article class="experience reveal">
+            <div class="experience-date">MAY 2024 — NOV 2025</div>
+            <div>
+              <h3>Mikuni India Pvt. Ltd.</h3>
+              <p class="role">Senior Engineer · PLC Programming, Process Engineering & Maintenance <span class="location">· Neemrana, Rajasthan</span></p>
+              <p>In-house SPM development, laser-marking systems and industrial automation projects, working with Mitsubishi and Keyence PLCs.</p>
+            </div>
+          </article>
+          <article class="experience reveal">
+            <div class="experience-date">NOV 2022 — MAY 2024</div>
+            <div>
+              <h3>Aisin Automotive Haryana India Pvt. Ltd.</h3>
+              <p class="role">Operation Engineer · Process Engineering & Maintenance <span class="location">· Rohtak, Haryana</span></p>
+              <p>Production-machine maintenance and automation, PLC troubleshooting, electrical panel wiring, sensor integration and breakdown-reduction support.</p>
+            </div>
+          </article>
+          <article class="experience reveal">
+            <div class="experience-date">SEP 2020 — NOV 2022</div>
+            <div>
+              <h3>Tokai Imperial Rubber Industries Pvt. Ltd.</h3>
+              <p class="role">Electrical Supervisor · Maintenance <span class="location">· Neemrana, Rajasthan</span></p>
+              <p>Electrical maintenance, panel wiring, SPM improvement, PLC-based circuit maintenance, troubleshooting and breakdown-reduction activities.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Credentials</span>
+          <h2>Learning that keeps moving.</h2>
+        </div>
+        <div class="credentials-grid">
+          <article class="credential reveal">
+            <span class="credential-label">Education</span>
+            <h3>Diploma in Electrical Engineering</h3>
+            <p>HSBTE · 2020 · 65%</p>
+          </article>
+          <article class="credential reveal">
+            <span class="credential-label">Japanese language</span>
+            <h3>JLPT N5 & N4 certified</h3>
+            <p>Currently preparing for JLPT N3.</p>
+          </article>
+          <article class="credential reveal">
+            <span class="credential-label">Additional education</span>
+            <h3>Class 10 · UP Board</h3>
+            <p>2017 · 72%</p>
+          </article>
+          <article class="credential reveal">
+            <span class="credential-label">Languages</span>
+            <h3>Hindi · English · Japanese</h3>
+            <p>Working across teams and technical environments.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="shell">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow">Open to meaningful work</span>
+            <h2>Let’s build better systems.</h2>
+            <p>For automation, machine integration, testing or Industry 4.0 opportunities.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:Sagarchouhan7878@gmail.com">Email Sagar <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="tel:+918958347172">Call <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="Sagar-Chauhan-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner shell">
+      <span>© <span id="year"></span> Sagar Chauhan · Automation & Machine Integration</span>
+      <span>Designed for real-world engineering.</span>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
