@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081116">
+  <title>FX5U Machine Dashboard | Demo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Forge monitor home">
+        <span class="brand-mark">F<span>+</span></span>
+        <span class="brand-name">FORGE<span>MONITOR</span></span>
+      </a>
+      <div class="rail-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+      <a class="nav-link" href="#signals"><span class="nav-icon">⌁</span> Live signals</a>
+      <a class="nav-link" href="#events"><span class="nav-icon">≋</span> Event log</a>
+      <div class="rail-bottom">
+        <div class="rail-label">DATA SOURCE</div>
+        <div class="source-tile"><span class="source-dot"></span><span>DEMO SIMULATOR<small>PLC not connected</small></span></div>
+        <div class="rail-foot">READ-ONLY MONITOR<br>BUILD 01.00</div>
+      </div>
+    </aside>
+
+    <main id="overview">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">INDUSTRIAL MONITORING / OVERVIEW</div>
+          <h1>Machine telemetry</h1>
+        </div>
+        <div class="top-actions">
+          <div class="connection"><span class="source-dot"></span><span><b>SIMULATION</b><small>Demo values only</small></span></div>
+          <div class="clock" id="clock">--:--:--</div>
+        </div>
+      </header>
+
+      <section class="notice" role="status">
+        <span class="notice-icon">i</span>
+        <span><b>SIMULATED DEMO</b> — These changing values are for preview only; they are not coming from your PLC.</span>
+        <span class="notice-tag">NOT LIVE PLC DATA</span>
+      </section>
+
+      <section class="machine-head">
+        <div class="machine-title">
+          <span class="machine-glyph">M<span>01</span></span>
+          <div><div class="eyebrow">MONITORED ASSET / FX5U PREVIEW</div><h2>Assembly Test Bench</h2><p>Machine 01 <span class="separator">/</span> Simulated preview</p></div>
+        </div>
+        <div class="status-chip"><span class="status-dot"></span><span><small>SIMULATED STATE</small><b id="machine-status">RUNNING</b></span></div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Machine summary">
+        <article class="kpi"><div class="kpi-label">CYCLE COUNT <span>↗</span></div><div class="kpi-value" id="cycle-count">—</div><div class="kpi-foot">Simulated counter</div></article>
+        <article class="kpi"><div class="kpi-label">ACTIVE SAMPLE <span>◇</span></div><div class="kpi-value sample-value" id="sample-id">DEMO-001</div><div class="kpi-foot">Example only</div></article>
+        <article class="kpi"><div class="kpi-label">OPERATOR <span>◎</span></div><div class="kpi-value text-value" id="operator">Demo</div><div class="kpi-foot">Example only</div></article>
+        <article class="kpi"><div class="kpi-label">DATA REFRESH <span>⟳</span></div><div class="kpi-value text-value" id="last-update">—</div><div class="kpi-foot">Updates every 2 seconds</div></article>
+      </section>
+
+      <section class="signals-section" id="signals">
+        <div class="section-heading"><div><div class="eyebrow">SIMULATED PROCESS VALUES</div><h2>Demo signals</h2></div><span class="section-caption"><span class="pulse"></span> SIMULATED STREAM</span></div>
+        <div class="signal-grid">
+          <article class="signal-card" data-signal="rpm"><div class="signal-top"><span class="signal-icon cyan">↻</span><span class="signal-unit">ROTATIONAL SPEED</span><span class="signal-menu">•••</span></div><div class="signal-reading"><strong id="rpm-value">—</strong><span>rpm</span></div><canvas class="spark" id="rpm-chart" aria-label="Simulated rotational speed trend"></canvas><div class="signal-bottom"><span>SIMULATED VALUE</span><span class="muted">DEMO</span></div></article>
+          <article class="signal-card" data-signal="temperature"><div class="signal-top"><span class="signal-icon amber">℃</span><span class="signal-unit">TEMPERATURE / D100</span><span class="signal-menu">•••</span></div><div class="signal-reading"><strong id="temperature-value">—</strong><span id="temperature-unit">°C*</span></div><canvas class="spark" id="temperature-chart" aria-label="Simulated temperature trend"></canvas><div class="signal-bottom"><span>SIMULATED VALUE</span><span class="muted">DEMO ONLY</span></div></article>
+          <article class="signal-card" data-signal="pressure"><div class="signal-top"><span class="signal-icon violet">◉</span><span class="signal-unit">AIR PRESSURE</span><span class="signal-menu">•••</span></div><div class="signal-reading"><strong id="pressure-value">—</strong><span>bar</span></div><canvas class="spark" id="pressure-chart" aria-label="Simulated air pressure trend"></canvas><div class="signal-bottom"><span>SIMULATED VALUE</span><span class="muted">DEMO</span></div></article>
+          <article class="signal-card" data-signal="voltage"><div class="signal-top"><span class="signal-icon green">ϟ</span><span class="signal-unit">CONTROL VOLTAGE</span><span class="signal-menu">•••</span></div><div class="signal-reading"><strong id="voltage-value">—</strong><span>V</span></div><canvas class="spark" id="voltage-chart" aria-label="Simulated voltage trend"></canvas><div class="signal-bottom"><span>SIMULATED VALUE</span><span class="muted">DEMO</span></div></article>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel" id="events">
+          <div class="panel-heading"><div><div class="eyebrow">MACHINE ACTIVITY</div><h2>Recent events</h2></div><span class="live-label"><span class="pulse"></span> LIVE</span></div>
+          <div class="event-list" id="event-list"><div class="event-row"><span class="event-mark green-mark">✓</span><span><b>Dashboard initialized</b><small>Waiting for telemetry stream</small></span><time>—</time></div></div>
+        </article>
+        <article class="panel info-panel">
+          <div class="panel-heading"><div><div class="eyebrow">INTEGRATION PREVIEW</div><h2>FX5U connection</h2></div><span class="pending-label">DEMO</span></div>
+          <div class="integration-row"><span>PLC MODEL</span><b>Mitsubishi FX5U</b></div>
+          <div class="integration-row"><span>DATA GATEWAY</span><b>Kepware OPC UA · PLANNED</b></div>
+          <div class="integration-row"><span>STATUS INPUT</span><b>M100 · read-only bit</b></div>
+          <div class="integration-row"><span>TEMPERATURE INPUT</span><b>D100 · raw word</b></div>
+          <div class="integration-row"><span>DATABASE</span><b>MSSQL · PLANNED</b></div>
+          <div class="integration-row"><span>ACCESS MODE</span><b class="read-only">READ ONLY</b></div>
+          <p class="integration-note">Demo only. Final machine tags, Kepware OPC UA NodeIds, D100 temperature scale, and MSSQL connection will be configured on the machine-network computer.</p>
+        </article>
+      </section>
+      <footer>FORGEMONITOR <span>•</span> LOCAL MACHINE DASHBOARD <span>•</span> NO PLC WRITE COMMANDS</footer>
+    </main>
+  </div>
+</body>
+</html>
